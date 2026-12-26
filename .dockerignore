@@ -1,0 +1,31 @@
+# Allowlist: the build context is only what the Dockerfile copies. runs/ (GBs of run images and traces),
+# the SO-* client folders and zips, the venv, tests and notes never leave this machine. Models, config.ini,
+# credentials.json, building_bifurcation/ and .env are mounted at run time (docker-compose.server.yml).
+*
+!Dockerfile
+!requirements.txt
+!*.py
+!agent/
+!bench/
+!extract/
+!tools/
+!model3d/
+!vision_engine/
+!edde_server/
+!cloud_sync/
+!lib/keywords.csv
+!lib/discipline_rules_spec.json
+
+# Never, even inside the folders above
+**/__pycache__
+**/*.py[cod]
+**/*.pdf
+**/*.PDF
+**/*.tif
+**/*.tiff
+**/*.TIF
+**/*.TIFF
+**/*.joblib
+**/.env
+**/credentials*
+**/config.ini

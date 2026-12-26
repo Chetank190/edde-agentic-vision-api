@@ -1,0 +1,13 @@
+{
+  "uid": "UHN-000090",
+  "file": "edde_api_test/Scans/UHN-000090.pdf",
+  "page": 0,
+  "org": "uhn",
+  "role": "scan_control",
+  "fields": {
+    "document_number": "561-901",
+    "title": "DETAIL RAMP RAILING AT PARKING OFFICE"
+  },
+  "disciplines": "Structural",
+  "source": "manifest.csv"
+}

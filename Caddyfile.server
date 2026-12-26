@@ -1,0 +1,6 @@
+# EDDE server behind HTTPS (docker-compose.https.yml). Caddy obtains the certificate itself.
+# No body-size limit here: the server enforces [EDDE_SERVER] max_file_mb with its own 413.
+{$EDDE_DOMAIN} {
+	encode gzip
+	reverse_proxy edde-server:8001
+}

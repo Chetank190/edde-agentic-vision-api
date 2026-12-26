@@ -1,0 +1,12 @@
+# Both APIs on one droplet (set CADDYFILE=./Caddyfile.shared).
+# Caddy obtains certificates itself. No body-size limit: each API enforces its own.
+# ORIENT_DOMAIN is optional only when this file is not the one mounted.
+{$EDDE_DOMAIN} {
+	encode gzip
+	reverse_proxy edde-server:8001
+}
+
+{$ORIENT_DOMAIN} {
+	encode gzip
+	reverse_proxy image-orientation-api:8000
+}

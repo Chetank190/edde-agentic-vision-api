@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What every model.ifc that model3d writes promises, in buildingSMART's Information Delivery Specification
+     (IDS 1.0, June 2024). Checked with ifctester (model3d/ifc_check.py) after every build and in the tests;
+     a facility team's own IDS file can be checked the same way. learning/45. -->
+<ids xmlns="http://standards.buildingsmart.org/IDS" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS http://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+    <info>
+        <title>BaseLINE 2D-to-3D model (model.ifc)</title>
+        <version>2</version>
+        <description>Storeys measured from floor plan views (one in a floor's model.ifc, several in a stacked building): walls, rooms with their measured areas, doors with their sizes, and where it all came from.</description>
+        <date>2026-12-22</date>
+        <purpose>A model a facility system can load: what it holds and how it was measured</purpose>
+    </info>
+    <specifications>
+        <specification name="Every storey named, with its source" ifcVersion="IFC4" description="Each storey: the view's storey name, the sheet and scale it was measured from, and its grade (one storey in a floor's model.ifc, several in a stacked building)." instructions="Every size is measured on the drawing at its printed scale, not surveyed.">
+            <applicability minOccurs="1" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCBUILDINGSTOREY</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <partOf relation="IFCRELAGGREGATES" cardinality="required">
+                    <entity>
+                        <name>
+                            <simpleValue>IFCBUILDING</simpleValue>
+                        </name>
+                    </entity>
+                </partOf>
+                <attribute cardinality="required">
+                    <name>
+                        <simpleValue>Name</simpleValue>
+                    </name>
+                </attribute>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>BaseLINE_Source</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Sheet</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>BaseLINE_Source</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Scale</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>BaseLINE_Source</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Grade</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>BaseLINE_Source</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Measurements</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="The building stands on a site" ifcVersion="IFC4" description="The storeys' building, placed on a site, as a facility system expects.">
+            <applicability minOccurs="1" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCBUILDING</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <partOf relation="IFCRELAGGREGATES" cardinality="required">
+                    <entity>
+                        <name>
+                            <simpleValue>IFCSITE</simpleValue>
+                        </name>
+                    </entity>
+                </partOf>
+            </requirements>
+        </specification>
+        <specification name="Walls stand on the storey" ifcVersion="IFC4" description="Each merged piece of the drawing's wall footprint, contained in the storey.">
+            <applicability minOccurs="1" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCWALL</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <partOf relation="IFCRELCONTAINEDINSPATIALSTRUCTURE" cardinality="required">
+                    <entity>
+                        <name>
+                            <simpleValue>IFCBUILDINGSTOREY</simpleValue>
+                        </name>
+                    </entity>
+                </partOf>
+            </requirements>
+        </specification>
+        <specification name="Rooms carry their measured area and lie on the storey" ifcVersion="IFC4" description="Net floor area, perimeter and height in Qto_SpaceBaseQuantities; Name is the printed room number and LongName the printed name when the sheet prints them." instructions="Areas are measured on the drawing at its scale.">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCSPACE</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <partOf relation="IFCRELAGGREGATES" cardinality="required">
+                    <entity>
+                        <name>
+                            <simpleValue>IFCBUILDINGSTOREY</simpleValue>
+                        </name>
+                    </entity>
+                </partOf>
+                <property dataType="IFCAREAMEASURE" cardinality="required">
+                    <propertySet>
+                        <simpleValue>Qto_SpaceBaseQuantities</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>NetFloorArea</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCLENGTHMEASURE" cardinality="required">
+                    <propertySet>
+                        <simpleValue>Qto_SpaceBaseQuantities</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>NetPerimeter</simpleValue>
+                    </baseName>
+                </property>
+                <property dataType="IFCLENGTHMEASURE" cardinality="required">
+                    <propertySet>
+                        <simpleValue>Qto_SpaceBaseQuantities</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>Height</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="Doors carry their size and how they were found" ifcVersion="IFC4" description="Overall width (the swing's radius at the scale) and height, contained in the storey, and how the door was found on the drawing.">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCDOOR</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <partOf relation="IFCRELCONTAINEDINSPATIALSTRUCTURE" cardinality="required">
+                    <entity>
+                        <name>
+                            <simpleValue>IFCBUILDINGSTOREY</simpleValue>
+                        </name>
+                    </entity>
+                </partOf>
+                <attribute cardinality="required">
+                    <name>
+                        <simpleValue>OverallWidth</simpleValue>
+                    </name>
+                </attribute>
+                <attribute cardinality="required">
+                    <name>
+                        <simpleValue>OverallHeight</simpleValue>
+                    </name>
+                </attribute>
+                <property dataType="IFCLABEL" cardinality="required">
+                    <propertySet>
+                        <simpleValue>BaseLINE_Door</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>HowFound</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+        <specification name="A door's fire separation is a yes or no" ifcVersion="IFC4" description="InFireSeparation is written only when the sheet has a fire separation legend; when it is there it is true or false.">
+            <applicability minOccurs="0" maxOccurs="unbounded">
+                <entity>
+                    <name>
+                        <simpleValue>IFCDOOR</simpleValue>
+                    </name>
+                </entity>
+            </applicability>
+            <requirements>
+                <property dataType="IFCBOOLEAN" cardinality="optional">
+                    <propertySet>
+                        <simpleValue>BaseLINE_Door</simpleValue>
+                    </propertySet>
+                    <baseName>
+                        <simpleValue>InFireSeparation</simpleValue>
+                    </baseName>
+                </property>
+            </requirements>
+        </specification>
+    </specifications>
+</ids>

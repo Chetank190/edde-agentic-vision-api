@@ -1,0 +1,13 @@
+{
+  "uid": "UHN-000015",
+  "file": "edde_api_test/UHN-000015.pdf",
+  "page": 0,
+  "org": "uhn",
+  "role": "text_layer",
+  "fields": {
+    "document_number": "A-001",
+    "title": "COVER SHEET ABBREVIATIONS LOCATION AND KEY PLAN TYPICAL MOUNTING HEIGHTS HOARDING PLAN"
+  },
+  "disciplines": "Architectural",
+  "source": "manifest.csv"
+}

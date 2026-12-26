@@ -1,0 +1,45 @@
+# edde-agentic-vision-api: what the service needs (the Docker image installs this file only).
+# Python 3.14. Pins are the versions tested together (edde-api's venv, with PyMuPDF and pandas
+# moved to the first releases that ship Python 3.14 wheels). Local setup:
+#   py -3.14 -m venv vedde-agentic
+#   vedde-agentic\Scripts\python.exe -m pip install -r requirements-dev.txt
+
+# PDFs, images, workbooks
+PyMuPDF==1.24.14
+pillow==12.1.1
+numpy==2.4.6
+pandas==2.3.3
+openpyxl==3.1.5
+
+# Azure: the vision model (openai) and Document Intelligence (the Buildings pass, OCR hint)
+openai==3.52.0
+azure-ai-documentintelligence==1.0.2
+
+# Discipline / building models in lib/*.joblib: keep scikit-learn at the version that saved them
+scikit-learn==1.9.0
+scipy==1.17.1
+joblib==1.6.0
+
+# EDDE server API (edde_server/) and cloud sync (cloud_sync/)
+fastapi==0.162.3
+starlette==1.10.0
+pydantic==2.14.3
+uvicorn[standard]==0.54.0
+httpx==0.28.1
+pymongo==4.16.0
+
+# 2D -> 3D models of the floor plans a run processes (model3d/; off unless config.ini [MODEL3D] enabled = 1):
+# shapes, extrusion (trimesh needs a triangulation engine), Manifold booleans (Apache-2.0)
+shapely==2.2.0
+trimesh==5.2.1
+mapbox_earcut==2.1.0
+manifold3d==4.0.0
+# each model as IFC4 too (model3d/ifc_export.py; LGPL-3.0; wheels for Python 3.14 on Windows and manylinux_2_31)
+ifcopenshell==0.9.0.post1
+# the IFC checked against its IDS requirements file (model3d/ifc_check.py; IfcOpenShell's, LGPL-3.0, pure Python;
+# brings xmlschema, pystache, odfpy, bcf-client and Flask for its report formats)
+ifctester==0.9.0
+
+# Settings and the bifurcation seal
+python-dotenv==1.2.4
+cryptography==50.0.2

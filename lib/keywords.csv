@@ -1,0 +1,483 @@
+KEYWORD,DISCIPLINE,SUB_DISCIPLINE
+desk,Furniture,General
+counters,Furniture,General
+tables,Furniture,General
+equipment,Equipment,General
+furniture,Furniture,General
+plumbing,Mechanical,Plumbing
+hvac,Mechanical,HVAC
+piping,Mechanical,Piping
+cabinetry,Millwork,General
+desks,Millwork,General
+counters,Millwork,General
+tables,Millwork,General
+civil,Site,General
+site,Site,General
+servicing,Site,Services
+services,Site,Services
+landscaping,Site,Landscaping
+concrete,Structural,Framing
+steel,Structural,Framing
+supporting,Structural,Framing
+framing,Structural,Framing
+controls,Electrical,Controls
+demolition,Mechanical,Demolition
+measurements,Architectural,Details
+elevation,Architectural,Elevations
+elevations,Architectural,Elevations
+exterior elevation,Architectural,Elevations
+interior elevation,Architectural,Elevations
+facade,Architectural,Elevations
+north elevation,Architectural,Elevations
+south elevation,Architectural,Elevations
+east elevation,Architectural,Elevations
+west elevation,Architectural,Elevations
+building elevation,Architectural,Elevations
+layout,Architectural,Floor Plan
+floor plan,Architectural,Floor Plan
+shell,Structural,Framing
+footing,Structural,Framing
+beam,Structural,Framing
+column,Structural,Framing
+oxygen,Mechanical,Gases
+nitrous,Mechanical,Gases
+nitrous oxide,Mechanical,Gases
+vac,Mechanical,Gases
+fuel,Mechanical,Gases
+legend,Architectural,General
+schedules,Architectural,General
+specifications,Architectural,General
+ducting,Mechanical,HVAC
+air conditioning,Mechanical,HVAC
+air handling unit,Mechanical,HVAC
+vent,Mechanical,HVAC
+ventilation,Mechanical,HVAC
+sidewalk,Site,Landscaping
+parking,Site,Landscaping
+retaining,Site,Landscaping
+base details,Site,Services
+wall separation,Electrical,Life Safety
+detectors,Electrical,Life Safety
+smoke,Electrical,Life Safety
+alarm,Electrical,Life Safety
+speaker,Electrical,Life Safety
+bell,Electrical,Life Safety
+exit light,Electrical,Life Safety
+pull switches,Electrical,Life Safety
+sprinkler,Electrical,Life Safety
+hoses,Electrical,Life Safety
+extinguishers,Electrical,Life Safety
+lighting,Electrical,Lighting
+light fixture,Electrical,Lighting
+luminaire,Electrical,Lighting
+dimmer,Electrical,Lighting
+ballast,Electrical,Lighting
+occupancy sensor,Electrical,Lighting
+photocell,Electrical,Lighting
+exit sign,Electrical,Lighting
+emergency lighting,Electrical,Lighting
+steam,Mechanical,Piping
+condensate,Mechanical,Piping
+radiator,Mechanical,Piping
+convectors,Mechanical,Piping
+reheat,Mechanical,Piping
+coils,Mechanical,Piping
+thermostats,Mechanical,Piping
+heating,Mechanical,Piping
+chilled,Mechanical,Piping
+profile,Site,Plan and Profile
+electrical plan,Electrical,General
+electrical,Electrical,General
+power plan,Electrical,Power
+power,Electrical,Power
+lighting plan,Electrical,Lighting
+fire alarm plan,Electrical,Life Safety
+hvac plan,Mechanical,HVAC
+plumbing plan,Mechanical,Plumbing
+piping plan,Mechanical,Piping
+site plan,Site,General
+structural plan,Structural,General
+framing plan,Structural,Framing
+foundation plan,Structural,Foundation
+section,Architectural,Sections
+wall section,Architectural,Sections
+building section,Architectural,Sections
+cross section,Architectural,Sections
+section detail,Architectural,Sections
+schedule,Architectural,Schedules
+door schedule,Architectural,Schedules
+window schedule,Architectural,Schedules
+finish schedule,Architectural,Schedules
+room schedule,Architectural,Schedules
+hardware schedule,Architectural,Schedules
+panel,Electrical,Power
+circuit,Electrical,Power
+breaker,Electrical,Power
+outlet,Electrical,Power
+receptacle,Electrical,Power
+switch,Electrical,Lighting
+emergency,Electrical,Life Safety
+exit,Electrical,Life Safety
+safety,Electrical,Life Safety
+conduit,Electrical,Power
+wire,Electrical,Power
+cable,Electrical,Power
+transformer,Electrical,Power
+meter,Electrical,Power
+distribution,Electrical,Power
+switchgear,Electrical,Power
+motor,Electrical,Controls
+starter,Electrical,Controls
+disconnect,Electrical,Controls
+ahu,Mechanical,HVAC
+rtu,Mechanical,HVAC
+fcu,Mechanical,HVAC
+vav,Mechanical,HVAC
+damper,Mechanical,HVAC
+diffuser,Mechanical,HVAC
+grille,Mechanical,HVAC
+register,Mechanical,HVAC
+exhaust,Mechanical,HVAC
+supply,Mechanical,HVAC
+return,Mechanical,HVAC
+chiller,Mechanical,HVAC
+boiler,Mechanical,Piping
+pump,Mechanical,Piping
+valve,Mechanical,Piping
+strainer,Mechanical,Piping
+expansion,Mechanical,Piping
+insulation,Mechanical,Piping
+drain,Mechanical,Piping
+vent,Mechanical,Piping
+trap,Mechanical,Piping
+water,Mechanical,Piping
+sewer,Mechanical,Piping
+gas,Mechanical,Piping
+domestic,Mechanical,Piping
+hot water,Mechanical,Piping
+cold water,Mechanical,Piping
+chilled water,Mechanical,Piping
+heating water,Mechanical,Piping
+condensing,Mechanical,Piping
+toilet,Mechanical,Plumbing
+lavatory,Mechanical,Plumbing
+water closet,Mechanical,Plumbing
+shower,Mechanical,Plumbing
+bathtub,Mechanical,Plumbing
+fixture unit,Mechanical,Plumbing
+vent stack,Mechanical,Plumbing
+sanitary stack,Mechanical,Plumbing
+floor drain,Mechanical,Plumbing
+hub drain,Mechanical,Plumbing
+DWV,Mechanical,Plumbing
+foundation,Structural,Foundation
+slab,Structural,Foundation
+wall,Structural,Framing
+roof,Structural,Framing
+joist,Structural,Framing
+truss,Structural,Framing
+girder,Structural,Framing
+rebar,Structural,Foundation
+anchor,Structural,Foundation
+pile,Structural,Foundation
+grade,Structural,Foundation
+bearing,Structural,Foundation
+load,Structural,General
+seismic,Structural,General
+wind,Structural,General
+lateral,Structural,General
+shear,Structural,General
+moment,Structural,General
+deflection,Structural,General
+door,Architectural,General
+window,Architectural,General
+room,Architectural,Floor Plan
+space,Architectural,Floor Plan
+tv lounge,Architectural,Floor Plan
+gated courtyard,Architectural,Floor Plan
+chapel,Architectural,Floor Plan
+corridor,Architectural,Floor Plan
+architectural drawings,Architectural,General
+base plan,Architectural,General
+stair,Architectural,General
+elevator,Architectural,General
+restroom,Architectural,Floor Plan
+freezer,Architectural,Floor Plan
+office,Architectural,Floor Plan
+conference,Architectural,Floor Plan
+lobby,Architectural,Floor Plan
+entrance,Architectural,General
+ceiling,Architectural,General
+flooring,Architectural,General
+finish,Architectural,General
+millwork,Millwork,General
+casework,Millwork,General
+cabinet,Millwork,General
+counter,Millwork,General
+shelving,Millwork,General
+storage,Architectural,General
+closet,Architectural,Floor Plan
+utility,Mechanical,General
+mechanical room,Mechanical,General
+electrical room,Electrical,General
+telecom,Electrical,Communications
+telephone,Electrical,Communications
+security,Electrical,Security
+camera,Electrical,Security
+access control,Electrical,Security
+card reader,Electrical,Security
+intercom,Electrical,Communications
+sound,Electrical,Audio Visual
+audio,Electrical,Audio Visual
+visual,Electrical,Audio Visual
+projection,Electrical,Audio Visual
+screen,Electrical,Audio Visual
+microphone,Electrical,Audio Visual
+nurse call,Electrical,Communications
+paging,Electrical,Communications
+clock,Electrical,Systems
+master clock,Electrical,Systems
+sync,Electrical,Systems
+ups,Electrical,Power
+battery,Electrical,Power
+generator,Electrical,Power
+transfer switch,Electrical,Power
+voltage,Electrical,Power
+amperage,Electrical,Power
+wattage,Electrical,Power
+phase,Electrical,Power
+neutral,Electrical,Power
+ground,Electrical,Power
+grounding,Electrical,Power
+bonding,Electrical,Power
+surge,Electrical,Power
+protection,Electrical,Power
+cfm,Mechanical,HVAC
+btu,Mechanical,HVAC
+ton,Mechanical,HVAC
+temperature,Mechanical,HVAC
+humidity,Mechanical,HVAC
+pressure,Mechanical,HVAC
+flow,Mechanical,General
+gpm,Mechanical,Piping
+psi,Mechanical,General
+rpm,Mechanical,General
+horsepower,Mechanical,General
+efficiency,Mechanical,General
+energy,Mechanical,General
+code,Architectural,General
+compliance,Architectural,General
+ada,Architectural,General
+accessibility,Architectural,General
+egress,Architectural,General
+occupancy,Architectural,General
+fire rating,Architectural,General
+partition,Architectural,General
+demising,Architectural,General
+tenant,Architectural,General
+lease,Architectural,General
+maintenance,Mechanical,General
+service,Mechanical,General
+access,Architectural,General
+hatch,Architectural,General
+manhole,Site,General
+catch basin,Site,General
+storm,Site,General
+sanitary,Site,Services
+domestic water,Site,General
+fire water,Site,General
+hydrant,Site,General
+valve box,Site,General
+meter pit,Site,General
+electrical vault,Site,General
+transformer pad,Site,General
+pole,Site,General
+overhead,Site,General
+underground,Site,General
+trenching,Site,General
+excavation,Site,General
+backfill,Site,General
+compaction,Site,General
+paving,Site,General
+asphalt,Site,General
+curb,Site,Landscaping
+gutter,Site,General
+drainage,Site,General
+slope,Site,General
+grading,Site,General
+topography,Site,General
+contour,Site,General
+benchmark,Site,General
+survey,Site,Survey
+property line,Site,General
+setback,Site,General
+easement,Site,General
+right of way,Site,General
+landscape,Site,Landscaping
+irrigation,Site,Landscaping
+sprinkler system,Site,Landscaping
+tree,Site,Landscaping
+shrub,Site,Landscaping
+grass,Site,Landscaping
+mulch,Site,Landscaping
+planting,Site,Landscaping
+soil,Site,Landscaping
+fence,Site,General
+gate,Site,General
+bollard,Site,General
+signage,Site,General
+pavement marking,Site,General
+striping,Site,General
+handicap,Site,General
+loading dock,Site,General
+trash,Site,General
+dumpster,Site,General
+recycling,Site,General
+snow removal,Site,General
+ice melt,Site,General
+salt storage,Site,General
+fuel tank,Site,General
+propane,Site,General
+natural gas,Site,General
+compressed air,Mechanical,Systems
+vacuum,Mechanical,Systems
+condensate return,Mechanical,Piping
+makeup water,Mechanical,Piping
+blowdown,Mechanical,Piping
+chemical feed,Mechanical,Piping
+water treatment,Mechanical,Piping
+softener,Mechanical,Piping
+filter,Mechanical,Piping
+separator,Mechanical,Piping
+heat exchanger,Mechanical,Piping
+cooling tower,Mechanical,HVAC
+evaporative cooler,Mechanical,HVAC
+economizer,Mechanical,HVAC
+heat recovery,Mechanical,HVAC
+energy recovery,Mechanical,HVAC
+thermal wheel,Mechanical,HVAC
+plate heat exchanger,Mechanical,HVAC
+glycol,Mechanical,Piping
+antifreeze,Mechanical,Piping
+refrigerant,Mechanical,HVAC
+freon,Mechanical,HVAC
+ammonia,Mechanical,HVAC
+co2,Mechanical,HVAC
+medical gas,Mechanical,Gases
+surgical air,Mechanical,Gases
+instrument air,Mechanical,Gases
+dental air,Mechanical,Gases
+laboratory air,Mechanical,Gases
+breathing air,Mechanical,Gases
+nitrogen,Mechanical,Gases
+helium,Mechanical,Gases
+argon,Mechanical,Gases
+acetylene,Mechanical,Gases
+waste anesthetic,Mechanical,Gases
+scavenging,Mechanical,Gases
+zone valve,Mechanical,Controls
+actuator,Mechanical,Controls
+sensor,Mechanical,Controls
+thermostat,Mechanical,Controls
+humidistat,Mechanical,Controls
+pressure switch,Mechanical,Controls
+flow switch,Mechanical,Controls
+temperature sensor,Mechanical,Controls
+building automation,Mechanical,Controls
+bas,Mechanical,Controls
+ddc,Mechanical,Controls
+pneumatic,Mechanical,Controls
+electronic,Mechanical,Controls
+digital,Mechanical,Controls
+analog,Mechanical,Controls
+relay,Electrical,Controls
+contactor,Electrical,Controls
+overload,Electrical,Controls
+fuse,Electrical,Power
+fused disconnect,Electrical,Power
+non fused disconnect,Electrical,Power
+load center,Electrical,Power
+panelboard,Electrical,Power
+switchboard,Electrical,Power
+motor control center,Electrical,Controls
+variable frequency drive,Electrical,Controls
+soft starter,Electrical,Controls
+buck boost,Electrical,Power
+step down,Electrical,Power
+step up,Electrical,Power
+isolation,Electrical,Power
+auto transformer,Electrical,Power
+current transformer,Electrical,Power
+potential transformer,Electrical,Power
+metering,Electrical,Power
+kwh meter,Electrical,Power
+demand meter,Electrical,Power
+power factor,Electrical,Power
+harmonic,Electrical,Power
+capacitor,Electrical,Power
+reactor,Electrical,Power
+busway,Electrical,Power
+bus duct,Electrical,Power
+cable tray,Electrical,Power
+raceway,Electrical,Power
+junction box,Electrical,Power
+pull box,Electrical,Power
+manhole,Electrical,Power
+duct bank,Electrical,Power
+direct burial,Electrical,Power
+overhead,Electrical,Power
+pole mounted,Electrical,Power
+pad mounted,Electrical,Power
+vault,Electrical,Power
+weatherproof,Electrical,Power
+nema,Electrical,Power
+enclosure,Electrical,Power
+hazardous location,Electrical,Power
+explosion proof,Electrical,Power
+intrinsically safe,Electrical,Power
+fiber optic,Electrical,Communications
+copper,Electrical,Communications
+coax,Electrical,Communications
+ethernet,Electrical,Communications
+network,Electrical,Communications
+wifi,Electrical,Communications
+wireless,Electrical,Communications
+cellular,Electrical,Communications
+antenna,Electrical,Communications
+repeater,Electrical,Communications
+amplifier,Electrical,Communications
+splitter,Electrical,Communications
+combiner,Electrical,Communications
+patch panel,Electrical,Communications
+rack,Electrical,Communications
+server,Electrical,Communications
+switch,Electrical,Communications
+router,Electrical,Communications
+firewall,Electrical,Communications
+voip,Electrical,Communications
+cable modem,Electrical,Communications
+satellite,Electrical,Communications
+point to point,Electrical,Communications
+topology,Electrical,Communications
+protocol,Electrical,Communications
+rcp plan,Architectural,Reflected Ceiling Plan
+ceiling plan,Architectural,Reflected Ceiling Plan
+audio visual,Electrical,Systems
+sound system,Electrical,Systems
+security system,Electrical,Security
+access control system,Electrical,Security
+site plan profile,Site,Plan and Profile
+profile section,Site,Plan and Profile
+plot plan,Site,General
+stormwater,Site,Services
+hydro services,Site,Services
+pneumatic controls,Mechanical,Controls
+compressed air system,Mechanical,Systems
+communication system,Electrical,Systems
+television system,Electrical,Systems
+radio system,Electrical,Systems
+product planning guide,Equipment,General
+planning guide,Equipment,General
+installation guide,Equipment,General
+support information,Equipment,General
+product data sheet,Equipment,General

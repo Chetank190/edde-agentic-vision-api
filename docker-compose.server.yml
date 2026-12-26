@@ -1,0 +1,73 @@
+# edde-agentic-vision-api on the droplet, in place of edde-api's edde-server container: the same service name,
+# container name, port, token and host folders, so echo-data-wizard keeps working with no change.
+#   docker compose -f docker-compose.server.yml up -d --build
+# Written for the cutover, not run yet. At cutover: stop edde-api's container first (in edde-api's folder,
+# `docker compose -f docker-compose.server.yml down`), then start this one; to roll back, the reverse.
+#
+# .env next to this file (gitignored), read by compose and mounted into the container (config.py reads it):
+#   EDDE_API_TOKEN=...      the token the wizard sends today (at least 16 characters; or [EDDE_SERVER] api_token)
+#   AZURE_VISION_*=...      the vision deployment (see .env.example); every drawing is a billed Azure call
+#   CLOUD_SYNC_API_TOKEN=... baseline-cad-api's sync token (EDDE_SYNC_API_TOKEN on the API), read when config.ini's
+#                           [CLOUD_SYNC_SETTINGS] authorization_header is blank: each wave's documents go to the
+#                           shared database as edde-api's do (learning/51)
+#   EDDE_HOST_DIR=...       edde-api's folder on this droplet, to keep using its edde_jobs/ (batches in flight),
+#                           sync_queue/, logs/, models, config.ini and credentials.json. Unset: this folder.
+#   EDDE_DOMAIN=...         for the HTTPS front end (docker-compose.https.yml)
+# The port is published on 127.0.0.1 only. For the wizard to reach it, add the HTTPS front end:
+#   docker compose -f docker-compose.server.yml -f docker-compose.https.yml up -d --build
+# Shared droplet with Image Orientation: create the network once (`docker network create baseline-net`),
+# start orientation first, then:
+#   CADDYFILE=./Caddyfile.shared docker compose -f docker-compose.server.yml -f docker-compose.https.yml up -d --build
+# and set ORIENT_DOMAIN plus the job_storage share below.
+services:
+  edde-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # Its own image name: edde-api's edde-server:latest stays as it is, for a rollback.
+    image: edde-agentic-vision-api:latest
+    container_name: edde-server
+    ports:
+      # Not reachable from outside the droplet: plain HTTP would carry the token and the
+      # client's drawings in the clear. Clients come in through HTTPS (docker-compose.https.yml).
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - ${EDDE_HOST_DIR:-.}/lib/discipline_model.joblib:/app/lib/discipline_model.joblib:ro
+      - ${EDDE_HOST_DIR:-.}/lib/building_model.joblib:/app/lib/building_model.joblib:ro
+      - ${EDDE_HOST_DIR:-.}/lib/building_ranker.joblib:/app/lib/building_ranker.joblib:ro
+      - ${EDDE_HOST_DIR:-.}/config.ini:/app/config.ini:ro
+      - ${EDDE_HOST_DIR:-.}/credentials.json:/app/credentials.json:ro
+      - ${EDDE_HOST_DIR:-.}/building_bifurcation:/app/building_bifurcation:ro
+      - ${EDDE_HOST_DIR:-.}/edde_jobs:/app/edde_jobs
+      - ${EDDE_HOST_DIR:-.}/resized_images:/app/resized_images
+      - ${EDDE_HOST_DIR:-.}/sync_queue:/app/sync_queue
+      - ${EDDE_HOST_DIR:-.}/sync_quarantine:/app/sync_quarantine
+      - ${EDDE_HOST_DIR:-.}/logs:/app/logs
+      # This folder's .env (the vision deployment's settings), never edde-api's.
+      - ./.env:/app/.env:ro
+      # Shared droplet only. Uncomment both lines and set ORIENTATION_JOBS_HOST_DIR
+      # in .env to this host's Image Orientation job_storage directory.
+      # - ${ORIENTATION_JOBS_HOST_DIR:?set ORIENTATION_JOBS_HOST_DIR}:/shared/orientation_jobs:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+      # From .env; blank here = [EDDE_SERVER] api_token in config.ini.
+      - EDDE_API_TOKEN=${EDDE_API_TOKEN:-}
+      - EDDE_SERVER_SCRIPT=/app/edde_server_entry.py
+      # Uncomment together with the volume above.
+      # - EDDE_ORIENTATION_JOBS_DIR=/shared/orientation_jobs
+    networks:
+      - default
+      - baseline-net
+    restart: unless-stopped
+    # As edde-api's (which ran torch). The vision pipeline is lighter: measure one run's peak before lowering it.
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+
+networks:
+  # Same network the Image Orientation container joins. Create once per host:
+  #   docker network create baseline-net
+  baseline-net:
+    external: true
+    name: baseline-net

@@ -1,0 +1,13 @@
+# Local development: the service's packages plus tests and the dev tools (not in the Docker image).
+#   vedde-agentic\Scripts\python.exe -m pip install -r requirements-dev.txt
+-r requirements.txt
+
+pytest==9.2.0
+
+# tools/ (image layers, symbol matching)
+opencv-python-headless==5.0.0.93
+
+# model3d/'s own packages are in requirements.txt (the service builds 3D when [MODEL3D] is on)
+# model3d/accuracy.py: reads the DXF of a DWG to measure a model against it (dev only); MIT
+ezdxf==1.4.5
+pygltflib==1.16.5

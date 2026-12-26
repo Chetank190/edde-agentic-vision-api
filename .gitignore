@@ -1,0 +1,73 @@
+# edde-agentic-vision-api: git holds the code, tests, learning notes and example settings.
+# Client data, run output and secrets stay out. Some of what is ignored cannot be made again for free
+# (marked "back up" below), and git will not keep a copy of it.
+
+# Secrets and settings with secrets
+.env
+.env.*
+!.env.example
+credentials*
+config.ini
+*.pem
+*.key
+*.pfx
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.venv/
+venv/
+veede-api/
+vedde-agentic/
+
+# Editors, Claude Code's own local settings, Windows, open Office files
+.vscode/
+.idea/
+.claude/settings.local.json
+.claude/worktrees/
+Thumbs.db
+[Dd]esktop.ini
+.DS_Store
+~$*
+*.tmp
+*.bak
+
+# Models and sealed client files (data, copied or mounted at run time)
+*.joblib
+building_bifurcation/
+*.dat
+
+# Server runtime folders and logs
+edde_jobs/
+resized_images/
+sync_queue/
+sync_quarantine/
+/logs/
+*.log
+
+# Client drawings, job archives and local test drawings
+/SO-*/
+/test_1/
+/*.zip
+*.pdf
+*.PDF
+*.tif
+*.tiff
+*.TIF
+*.TIFF
+*.dwg
+*.DWG
+
+# Personal files, not part of the project
+/learning/
+
+# Run output, delivered models and reviews. Back up: runs/ holds the paid Azure answers and traces,
+# the SO-* workbooks hold the reviewers' QC.
+/runs/
+/drawings_2d_3d/
+/review/
+/SO-*.xlsx

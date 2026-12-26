@@ -1,0 +1,504 @@
+{
+  "tool_name": "Locked Discipline Classification Engine",
+  "version": "v6-pruned",
+  "output_format": "Primary;Secondary",
+  "confidence_flag": "Needs Review",
+  "rules": {
+    "explicit_overrides": [
+      {
+        "if_description_contains": [
+          "electrical room"
+        ],
+        "then_output": "Electrical;General"
+      },
+      {
+        "if_description_contains": [
+          "demolition",
+          "demolition plan",
+          "removal plan",
+          "demo plan"
+        ],
+        "then_output": "Architectural;Demolition"
+      },
+      {
+        "if_description_contains": [
+          "reflected ceiling plan",
+          "rcp"
+        ],
+        "then_output": "Architectural;Reflected Ceiling Plan"
+      },
+      {
+        "if_description_contains": [
+          "cover page",
+          "title sheet"
+        ],
+        "then_output": "Architectural;General"
+      },
+      {
+        "if_description_contains": [
+          "caging"
+        ],
+        "then_output": "Architectural;Caging"
+      },
+      {
+        "if_drawing_prefix_equals": [
+          "CG"
+        ],
+        "then_output": "Architectural;Caging"
+      },
+      {
+        "if_description_contains": [
+          "heating",
+          "ventilation",
+          "hvac",
+          "h.v.a.c",
+          "ahu",
+          "air handling"
+        ],
+        "then_output": "Mechanical;HVAC"
+      },
+      {
+        "if_description_contains": [
+          "plumbing",
+          "plbg",
+          "sanitary",
+          "drainage",
+          "domestic water",
+          "storm drainage"
+        ],
+        "then_output": "Mechanical;Plumbing"
+      },
+      {
+        "if_description_contains": [
+          "fire protection",
+          "sprinkler"
+        ],
+        "then_output": "Mechanical;Life Safety"
+      },
+      {
+        "if_description_contains": [
+          "single line diagram",
+          "one line diagram",
+          "electrical one line"
+        ],
+        "then_output": "Electrical;Single Line Diagram"
+      },
+      {
+        "if_description_contains": [
+          "lighting plan",
+          "lighting fixture",
+          "light fixtures",
+          "illumination"
+        ],
+        "then_output": "Electrical;Lighting"
+      },
+      {
+        "if_description_contains": [
+          "panel schedule",
+          "receptacle",
+          "breaker",
+          "power plan"
+        ],
+        "then_output": "Electrical;Power"
+      },
+      {
+        "if_description_contains": [
+          "communications",
+          "intercom",
+          "cctv",
+          "camera",
+          "fire alarm",
+          "speaker"
+        ],
+        "then_output": "Electrical;Systems"
+      },
+      {
+        "if_description_contains": [
+          "watermain",
+          "watermains",
+          "sewer",
+          "hydro services"
+        ],
+        "then_output": "Site;Services"
+      },
+      {
+        "if_description_contains": [
+          "site plan",
+          "location plan",
+          "plot plan"
+        ],
+        "then_output": "Site;Site Plan"
+      },
+      {
+        "if_description_contains": [
+          "landscaping",
+          "landscape",
+          "planting",
+          "grading",
+          "curb",
+          "paving",
+          "parking lot"
+        ],
+        "then_output": "Site;Landscaping"
+      },
+      {
+        "if_description_contains": [
+          "survey",
+          "contour"
+        ],
+        "then_output": "Site;Survey"
+      },
+      {
+        "if_description_contains": [
+          "framing plan",
+          "structural framing",
+          "beam schedule",
+          "column schedule",
+          "foundation plan",
+          "footing plan",
+          "footing schedule"
+        ],
+        "then_output": "Structural;Framing"
+      },
+      {
+        "if_description_contains": [
+          "bendix domain ride",
+          "equipment plan",
+          "equipment layout",
+          "equipment details"
+        ],
+        "then_output": "Equipment;General"
+      },
+      {
+        "if_description_contains": [
+          "north elevation",
+          "south elevation",
+          "east elevation",
+          "west elevation",
+          "exterior elevation",
+          "interior elevation",
+          "building elevation",
+          "facade elevation"
+        ],
+        "then_output": "Architectural;Elevations"
+      },
+      {
+        "if_description_contains": [
+          "wall section",
+          "building section",
+          "cross section",
+          "transverse section",
+          "section detail"
+        ],
+        "then_output": "Architectural;Sections"
+      },
+      {
+        "if_description_contains": [
+          "door schedule",
+          "window schedule",
+          "finish schedule",
+          "room schedule",
+          "hardware schedule",
+          "partition schedule",
+          "glazing schedule"
+        ],
+        "then_output": "Architectural;Schedules"
+      },
+      {
+        "if_description_contains": [
+          "pile cap",
+          "grade beam",
+          "caisson",
+          "pile schedule",
+          "pile layout"
+        ],
+        "then_output": "Structural;Foundation"
+      }
+    ],
+    "combination_rules": [
+      {
+        "if_description_contains_all": [
+          "heating",
+          "floor plan"
+        ],
+        "then_output": "Mechanical;HVAC"
+      },
+      {
+        "if_description_contains_all": [
+          "power",
+          "electrical"
+        ],
+        "then_output": "Electrical;Power"
+      },
+      {
+        "if_description_contains_all": [
+          "lighting",
+          "power",
+          "systems"
+        ],
+        "then_output": "Electrical;Lighting;Power;Systems"
+      },
+      {
+        "if_description_contains_all": [
+          "floor plan"
+        ],
+        "then_output": "Architectural;Floor Plan"
+      },
+      {
+        "if_description_contains_all": [
+          "roof plan"
+        ],
+        "then_output": "Architectural;Floor Plan"
+      }
+    ],
+    "keyword_map": {
+      "Architectural": {
+        "General": [
+          "cover page",
+          "title sheet",
+          "general",
+          "legend",
+          "notes",
+          "schedules",
+          "specifications"
+        ],
+        "Floor Plan": [
+          "floor plan",
+          "building plan",
+          "building plans",
+          "mezzanine plan"
+        ],
+        "Reflected Ceiling Plan": [
+          "reflected ceiling plan",
+          "rcp",
+          "reflective ceiling"
+        ],
+        "Sections": [
+          "wall section",
+          "building section",
+          "section",
+          "sections",
+          "sect'n",
+          "sectn",
+          "sect",
+          "cross section"
+        ],
+        "Details": [
+          "detail",
+          "details",
+          "det.",
+          "dets",
+          "enlarged plan"
+        ],
+        "Demolition": [
+          "demolition",
+          "removals",
+          "removal",
+          "demo"
+        ],
+        "Caging": [
+          "caging"
+        ]
+      },
+      "Mechanical": {
+        "HVAC": [
+          "heating",
+          "ventilation",
+          "hvac",
+          "h.v.a.c",
+          "ahu",
+          "air handling",
+          "ducting",
+          "vent",
+          "intake"
+        ],
+        "Plumbing": [
+          "plumbing",
+          "plbg",
+          "sanitary",
+          "drainage",
+          "domestic",
+          "storm"
+        ],
+        "Schematics": [
+          "schematic",
+          "schematics"
+        ],
+        "Life Safety": [
+          "fire protection",
+          "smoke detector",
+          "sprinkler"
+        ],
+        "Piping": [
+          "steam",
+          "condensate",
+          "radiator",
+          "convector",
+          "thermostat",
+          "chilled"
+        ],
+        "Floor Plan": [
+          "floor plan",
+          "mechanical floor plan",
+          "mech floor plan",
+          "mech fp"
+        ]
+      },
+      "Electrical": {
+        "Lighting": [
+          "lighting",
+          "lights",
+          "illumination",
+          "fixture"
+        ],
+        "Power": [
+          "power",
+          "receptacles",
+          "panel",
+          "breaker",
+          "amps",
+          "volts",
+          "wiring"
+        ],
+        "Systems": [
+          "communications",
+          "intercom",
+          "speaker",
+          "camera",
+          "cctv",
+          "communication system",
+          "nurse call system",
+          "public address"
+        ],
+        "Single Line Diagram": [
+          "single line",
+          "single line diagram",
+          "one line"
+        ]
+      },
+      "Structural": {
+        "Framing": [
+          "beam",
+          "beams",
+          "column",
+          "columns",
+          "foundation",
+          "framing",
+          "footing",
+          "shell"
+        ]
+      },
+      "Site": {
+        "Site Plan": [
+          "site plan",
+          "location plan",
+          "access plan",
+          "plot plan"
+        ],
+        "Landscaping": [
+          "landscaping",
+          "landscape",
+          "groundcover",
+          "planting",
+          "paving",
+          "sidewalk",
+          "road",
+          "parking",
+          "retaining",
+          "garden",
+          "grading",
+          "curb"
+        ],
+        "Services": [
+          "cable routing",
+          "watermain",
+          "watermains",
+          "sewer",
+          "hydro services"
+        ],
+        "Survey": [
+          "contour",
+          "survey"
+        ]
+      },
+      "Equipment": {
+        "General": [
+          "bendix domain ride",
+          "equipment",
+          "equipment plan",
+          "equipment layout",
+          "equipment details"
+        ]
+      }
+    },
+    "drawing_prefix_fallbacks": [
+      {
+        "prefix": "A",
+        "default_output": "Architectural;General"
+      },
+      {
+        "prefix": "M",
+        "default_output": "Mechanical;General"
+      },
+      {
+        "prefix": "E",
+        "default_output": "Electrical;General"
+      },
+      {
+        "prefix": "S",
+        "default_output": "Structural;General"
+      },
+      {
+        "prefix": "L",
+        "default_output": "Site;Landscaping"
+      }
+    ],
+    "drawing_prefix_conditionals": [
+      {
+        "prefix": "S",
+        "if_description_contains": [
+          "foundation"
+        ],
+        "then_output": "Structural;Framing"
+      },
+      {
+        "prefix": "M",
+        "if_description_contains": [
+          "fire protection"
+        ],
+        "then_output": "Mechanical;Life Safety"
+      },
+      {
+        "prefix": "L",
+        "if_description_contains_any": [
+          "parking lot",
+          "landscaping",
+          "groundcover",
+          "planting"
+        ],
+        "then_output": "Site;Landscaping"
+      }
+    ],
+    "normalization": {
+      "normalize_abbreviations": {
+        "sect'n": "sections",
+        "det.": "details",
+        "dets": "details",
+        "h.v.a.c": "hvac",
+        "plbg": "plumbing",
+        "rcp": "reflected ceiling plan",
+        "wtr": "water",
+        "elec": "electrical",
+        "mech": "mechanical",
+        "arch": "architectural",
+        "struct": "structural",
+        "clg": "ceiling",
+        "fdn": "foundation",
+        "lt": "lighting",
+        "eq": "equipment",
+        "bldg": "building",
+        "demo": "demolition"
+      }
+    }
+  }
+}

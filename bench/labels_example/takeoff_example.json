@@ -1,0 +1,18 @@
+{
+  "uid": "EXAMPLE-0001",
+  "file": "edde_api_test/UHN-000026.pdf",
+  "page": 0,
+  "fields": {"document_number": "A-TGH 101", "title": "PROCEDURE ROOM 2NU293"},
+  "symbols": {
+    "FB": {
+      "count": 3,
+      "boxes": [[0.41, 0.52, 0.415, 0.527], [0.45, 0.52, 0.455, 0.527], [0.49, 0.52, 0.495, 0.527]],
+      "example_box": [0.80, 0.90, 0.806, 0.908],
+      "region": [0.3, 0.4, 0.6, 0.8],
+      "description": "Floor box: square with a cross (see legend).",
+      "labelled_by": "who counted, how, when"
+    }
+  },
+  "dimensions": [{"text": "974", "mm": 974}],
+  "source": "hand label"
+}

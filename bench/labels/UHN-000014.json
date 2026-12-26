@@ -1,0 +1,13 @@
+{
+  "uid": "UHN-000014",
+  "file": "edde_api_test/UHN-000014.pdf",
+  "page": 0,
+  "org": "uhn",
+  "role": "text_layer",
+  "fields": {
+    "document_number": "PMH_fs14_620-17",
+    "title": "14th - 610/17th - 620 Fire Safety Drawing"
+  },
+  "disciplines": "Electrical;Mechanical;Architectural",
+  "source": "manifest.csv"
+}

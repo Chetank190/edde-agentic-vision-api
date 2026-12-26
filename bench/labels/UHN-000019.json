@@ -1,0 +1,13 @@
+{
+  "uid": "UHN-000019",
+  "file": "edde_api_test/UHN-000019.pdf",
+  "page": 0,
+  "org": "uhn",
+  "role": "text_layer",
+  "fields": {
+    "document_number": "A-200",
+    "title": "ELEVATIONS DETAILS"
+  },
+  "disciplines": "Architectural",
+  "source": "manifest.csv"
+}

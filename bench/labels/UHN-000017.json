@@ -1,0 +1,13 @@
+{
+  "uid": "UHN-000017",
+  "file": "edde_api_test/UHN-000017.pdf",
+  "page": 0,
+  "org": "uhn",
+  "role": "text_layer",
+  "fields": {
+    "document_number": "SP-002",
+    "title": "ARCHITECTURAL SPECIFICATIONS"
+  },
+  "disciplines": "Architectural",
+  "source": "manifest.csv"
+}

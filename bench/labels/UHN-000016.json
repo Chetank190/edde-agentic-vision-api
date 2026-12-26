@@ -1,0 +1,13 @@
+{
+  "uid": "UHN-000016",
+  "file": "edde_api_test/UHN-000016.pdf",
+  "page": 0,
+  "org": "uhn",
+  "role": "text_layer",
+  "fields": {
+    "document_number": "SP-001",
+    "title": "GENERAL NOTES AND ARCHITECTURAL SPECIFICATIONS"
+  },
+  "disciplines": "Architectural",
+  "source": "manifest.csv"
+}

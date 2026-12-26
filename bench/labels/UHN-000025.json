@@ -1,0 +1,13 @@
+{
+  "uid": "UHN-000025",
+  "file": "edde_api_test/UHN-000025.pdf",
+  "page": 0,
+  "org": "uhn",
+  "role": "text_layer",
+  "fields": {
+    "document_number": "A-TGH 001",
+    "title": "COVER PAGE/PROJECT DIRECTORY"
+  },
+  "disciplines": "Architectural",
+  "source": "manifest.csv"
+}

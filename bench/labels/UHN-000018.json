@@ -1,0 +1,13 @@
+{
+  "uid": "UHN-000018",
+  "file": "edde_api_test/UHN-000018.pdf",
+  "page": 0,
+  "org": "uhn",
+  "role": "text_layer",
+  "fields": {
+    "document_number": "A-100",
+    "title": "DEMOLITION PLAN CONSTRUCTION PLAN"
+  },
+  "disciplines": "Architectural;Demolition",
+  "source": "manifest.csv"
+}

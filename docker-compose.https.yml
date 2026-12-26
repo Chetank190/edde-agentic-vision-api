@@ -1,0 +1,31 @@
+# HTTPS front end for the EDDE server (review major #2): Caddy gets and renews a Let's Encrypt
+# certificate for EDDE_DOMAIN and forwards to edde-server:8001 on the compose network.
+#   docker compose -f docker-compose.server.yml -f docker-compose.https.yml up -d --build
+# Needs, in .env next to this file: EDDE_DOMAIN=edde.example.com (an A record pointing at this
+# droplet), and ports 80 + 443 open in the DigitalOcean firewall (80 is used for the certificate
+# challenge and redirects to 443). The wizard then uses https://<EDDE_DOMAIN>.
+# Shared droplet: CADDYFILE=./Caddyfile.shared and ORIENT_DOMAIN set (second A record, same host).
+services:
+  caddy:
+    image: caddy:2.8.4
+    container_name: edde-caddy
+    depends_on:
+      - edde-server
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - EDDE_DOMAIN=${EDDE_DOMAIN:?set EDDE_DOMAIN in .env (a DNS name pointing at this droplet)}
+      - ORIENT_DOMAIN=${ORIENT_DOMAIN:-}
+    volumes:
+      - ${CADDYFILE:-./Caddyfile.server}:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - default
+      - baseline-net
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

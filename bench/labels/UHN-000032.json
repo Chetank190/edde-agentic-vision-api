@@ -1,0 +1,13 @@
+{
+  "uid": "UHN-000032",
+  "file": "edde_api_test/Scans/UHN-000032.pdf",
+  "page": 0,
+  "org": "uhn",
+  "role": "scan_control",
+  "fields": {
+    "document_number": "M-101",
+    "title": "DUCTWORK DEMOLITION"
+  },
+  "disciplines": "Mechanical;Demolition",
+  "source": "manifest.csv"
+}

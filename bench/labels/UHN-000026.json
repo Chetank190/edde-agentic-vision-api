@@ -1,0 +1,76 @@
+{
+  "uid": "UHN-000026",
+  "file": "edde_api_test/UHN-000026.pdf",
+  "page": 0,
+  "org": "uhn",
+  "role": "text_layer",
+  "fields": {
+    "document_number": "A-TGH 101",
+    "title": "PROCEDURE ROOM 2NU293"
+  },
+  "disciplines": "Architectural;Demolition",
+  "source": "manifest.csv",
+  "symbols": {
+    "SPRINKLER": {
+      "count": 7,
+      "boxes": [
+        [
+          0.6635,
+          0.5297,
+          0.6667,
+          0.5343
+        ],
+        [
+          0.7117,
+          0.5297,
+          0.7149,
+          0.5343
+        ],
+        [
+          0.7599,
+          0.5297,
+          0.7631,
+          0.5343
+        ],
+        [
+          0.6635,
+          0.6782,
+          0.6667,
+          0.6828
+        ],
+        [
+          0.7117,
+          0.6782,
+          0.7149,
+          0.6828
+        ],
+        [
+          0.7599,
+          0.6782,
+          0.7631,
+          0.6828
+        ],
+        [
+          0.7325,
+          0.7352,
+          0.7357,
+          0.7398
+        ]
+      ],
+      "example_box": [
+        0.6623,
+        0.5281,
+        0.6676,
+        0.5369
+      ],
+      "region": [
+        0.6,
+        0.4,
+        0.8,
+        0.8
+      ],
+      "description": "Ceiling sprinkler head: small solid grey square, about 8 pt (layer X-L02-RCP...HHA_SN_HEAD). Count only inside the RCP EXISTING view (grid G5:H8).",
+      "labelled_by": "hand count on a 300 dpi tile, 2026-11-17"
+    }
+  }
+}
